@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>نظام تسجيل الدخول</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🔒 نظام تسجيل الدخول</h1>
+
+        <div class="tabs">
+            <button class="tablink active" onclick="openTab(event, 'login')">تسجيل الدخول</button>
+            <button class="tablink" onclick="openTab(event, 'register')">تسجيل جديد</button>
+        </div>
+
+        <!-- Login -->
+        <div id="login" class="tabcontent" style="display:block;">
+            <form action="/login" method="post">
+                <div class="input-group">
+                    <span class="icon">👤</span>
+                    <input type="text" name="username" placeholder="اسم المستخدم" required>
+                </div>
+                <div class="input-group">
+                    <span class="icon">🔒</span>
+                    <input type="password" name="password" placeholder="كلمة المرور" required>
+                </div>
+                <button type="submit">تسجيل الدخول</button>
+            </form>
+        </div>
+
+        <!-- Register -->
+        <div id="register" class="tabcontent">
+            <form action="/register" method="post">
+                <div class="input-group">
+                    <span class="icon">👤</span>
+                    <input type="text" name="username" placeholder="اسم المستخدم الجديد" required>
+                </div>
+                <div class="input-group">
+                    <span class="icon">🔒</span>
+                    <input type="password" name="password" placeholder="كلمة المرور الجديدة" required>
+                </div>
+                <button type="submit">تسجيل مستخدم جديد</button>
+            </form>
+        </div>
+
+        {% if message %}
+            <p class="message">{{ message }}</p>
+        {% endif %}
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            let i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tabcontent");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("tablink");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+    </script>
+</body>
+</html>

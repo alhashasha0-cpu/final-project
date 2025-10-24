@@ -1,0 +1,93 @@
+/* خلفية صورة متحركة */
+body {
+    background: url("bg1.gif") no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    font-family: "Cairo", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Container */
+.container {
+    background-color: rgba(31, 31, 31, 0.6); /* شفاف */
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 255, 255, 0.4);
+    width: 380px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+}
+
+/* Tabs */
+.tablink {
+    background-color: rgba(31, 31, 31, 0.6);
+    color: #00e5ff;
+    padding: 10px 20px;
+    cursor: pointer;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin: 0 5px;
+    border-radius: 5px 5px 0 0;
+    transition: 0.3s;
+}
+.tablink.active, .tablink:hover {
+    border-bottom: 2px solid #00e5ff;
+}
+
+/* Input Fields */
+.input-group {
+    position: relative;
+}
+.input-group .icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.5);
+}
+.input-group input {
+    width: 90%;
+    padding: 12px 12px 12px 35px;
+    margin: 12px 0;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 10px;
+    background-color: rgba(42, 42, 42, 0.5);
+    color: #fff;
+    transition: 0.3s;
+}
+.input-group input:focus {
+    outline: none;
+    background-color: rgba(42, 42, 42, 0.7);
+    box-shadow: 0 0 10px #00e5ff;
+}
+
+/* Buttons */
+button {
+    width: 95%;
+    padding: 12px;
+    background-color: #00e5ff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #000;
+    transition: 0.3s;
+}
+button:hover {
+    background-color: #00bcd4;
+    box-shadow: 0 0 15px #00e5ff;
+}
+
+/* Messages */
+.message {
+    margin-top: 15px;
+    color: #ffca28;
+    font-weight: bold;
+}
+
+/* Tabs content */
+.tabcontent { display: none; }
